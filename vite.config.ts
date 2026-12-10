@@ -17,7 +17,12 @@ if(buildInput){
 export default defineConfig({
   plugins: [{name:'iilas-explicit-cloud-build',enforce:'pre',resolveId(source,importer){if(!buildInput||!importer?.replaceAll('\\','/').endsWith('/lib/firebaseRuntime.js'))return null;const name=source.startsWith('../')?source.slice(3):'';return ['firebase-config.json','demo-environment.json','demo-allowlist.json'].includes(name)?resolve(buildInput,name):null;}},react()],
   resolve: {
+    dedupe: ['react', 'react-dom'],
     alias: {
+      // Preserve the original portal files pinned by saved AI evaluations.
+      "../customer/CustomerPortal": resolve(root, "src/features/customer/CustomerPortalScreen.tsx"),
+      "../app/page": resolve(root, "app/WorkspacePage.tsx"),
+      "./ReportsWorkspace": resolve(root, "src/features/operations/ReportsWorkspaceScreen.tsx"),
       "@": fileURLToPath(new URL(".", import.meta.url)),
     },
   },

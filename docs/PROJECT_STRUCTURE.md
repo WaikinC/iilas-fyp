@@ -1,3 +1,22 @@
+## Development layout — 6 November 2026
+
+Use `src/features/` to find the implementation for a specific screen. Use `app/` for the web shell, stylesheet entry points and compatibility imports.
+
+| Area | Where to work | Path contract |
+| --- | --- | --- |
+| Dashboard | `src/features/dashboard/Dashboard.tsx` | The web shell and browser fixtures still load the export at `app/Dashboard.tsx`. |
+| Shipment picker | `src/features/shipments/ShipmentItemsPicker.tsx` | The original `app/` entry exports the component and its item type. |
+| Product images | `src/features/catalogue/productImage.ts` | The existing `app/` import exports the image helper and size limit. |
+| Shared UI and validation | `src/components/`, `components/ui/`, `hooks/`, `lib/` | The UI generator uses `components.json`. The cloud Vite build and Functions preparation resolve specific files under `lib/`. |
+| Firebase backend | `backend/functions/` | Firebase deploys this package. The preparation and staging scripts copy shared contracts to explicit destinations. |
+| Android and contracts | `android/`, `blockchain/` | Capacitor, Gradle and Hardhat resolve these package and source roots. |
+| Launcher and local services | `tools/desktop-launcher/`, `tools/msi-backend/`, `tools/msi-gateway/` | The installed Desktop shortcut uses its approved local launcher and runtime paths. Its preparation verifies exact source and artifact hashes. |
+| Reporting checks | `scripts/qa/reporting/` | The old `scripts/*-qa.mjs` entry points still forward to the moved checks. Browser fixtures stay under `scripts/fixtures/`. |
+| Research | `research/`, [model catalog](../research/model-catalog/README.md) | Training and inference entry points and original run directories retain their recorded paths. The local `research/models/` library groups selected weight copies by model and role. |
+| Documentation | `docs/`, `docs/archive/qa/` | Historical QA reports are under the archive. The scope and roadmap remain at the repository root. |
+
+The project uses the existing CSS import order in `src/main.tsx`. Parcel UI fixtures load the original camera and capture paths. Frozen Python inference and launcher preparation check exact source and artifact identities, so changes to those paths require a verified local preparation.
+
 ## Spark + MSI adapters — 28 October 2026
 
 `tools/msi-backend/` is the selected Spark route for trusted commands and private proof files; Python services and the local chain remain on MSI. `tools/msi-gateway/` and Firebase Functions retain the earlier local/hybrid compatibility paths. Private preparation/owner/checkpoint/artifact receipts stay under ignored outputs. The full workspace remains together; see [current operations guide](SPARK_MSI_DEMO_GUIDE_2026-10-28.md).
@@ -25,7 +44,7 @@ The executable project is `C:/Users/choon/Documents/FYP/FYP`. Its tracked applic
 
 ```text
 iilas-fyp/
-├── app/                  Main application screens, dashboard and shared styles
+├── app/                  Web shell, global styles and compatibility entries
 ├── src/
 │   ├── main.tsx          Browser entry point
 │   ├── components/       Shared forms, pagination and dialog behaviour
@@ -37,7 +56,8 @@ iilas-fyp/
 ├── blockchain/           Solidity contracts, deployment and contract tests
 ├── research/             Python training, inference and evaluation workflows
 ├── public/               Static browser assets
-├── scripts/              Setup, validation, security and scenario checks
+├── scripts/              Setup, validation, security and QA entry points
+│   └── qa/reporting/     Reporting checks and their fixtures and helpers
 ├── docs/                 Data contracts, setup and dated verification records
 ├── vendor/               Retained third-party styles and licence notices
 ├── .githooks/            Commit and push credential checks
@@ -51,7 +71,7 @@ iilas-fyp/
 └── README.md             Application features and user instructions
 ```
 
-The `app/` and `src/features/` split is the existing application's layout. Screens remain at their original import paths. Removing obsolete hosting files does not relocate operational modules, alter stored IDs or change the warehouse-to-dispatch contract.
+The `app/` and `src/features/` split keeps the shell and legacy imports available while placing screen-specific implementations with their features.
 
 ## Why local folders are missing on GitHub
 

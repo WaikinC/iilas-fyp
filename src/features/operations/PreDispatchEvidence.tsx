@@ -1,14 +1,16 @@
 import {useCallback, useEffect, useState} from 'react';
 import {collection, onSnapshot, query, where} from 'firebase/firestore';
-import {db} from '../../../lib/firebase';
+import {db,demoEnvironment} from '../../../lib/firebase';
+import {sparkTransport} from '../../../lib/firebaseRuntime';
 import type {Membership} from '../workspace/WorkspaceGate';
 import type {DataRecord} from './Operations';
 import EvidenceUpload from './EvidenceUpload';
 import {canChangeEvidenceSource,type EvidenceActivity} from './delivery/deliveryActivity';
 
 /** A focused Prepared-shipment view, separate from active picking jobs and delivery events. */
-export default function PreDispatchEvidence({member,shipments,evidence,onActivityChange}:{
-  member:Membership;shipments:DataRecord[];evidence?:DataRecord[];onActivityChange?:(key:string,activity:EvidenceActivity|null)=>void;
+export default function PreDispatchEvidence({member,shipments,evidence,showParcelAi=false,onActivityChange}:{
+  member:Membership;shipments:DataRecord[];evidence?:DataRecord[];showParcelAi?:boolean;
+  onActivityChange?:(key:string,activity:EvidenceActivity|null)=>void;
 }){
   const [selected,setSelected]=useState('');
   const [activity,setActivity]=useState<EvidenceActivity|null>(null);
@@ -28,6 +30,7 @@ export default function PreDispatchEvidence({member,shipments,evidence,onActivit
   return <section className="module-card operations-card pre-dispatch-evidence">
     <h2>Pre-dispatch parcel evidence</h2>
     <p>Photograph the prepared parcel after warehouse handover and before dispatch. This optional record documents its visible condition at this stage.</p>
+    {!showParcelAi&&(demoEnvironment.mode==='local-emulator'||Boolean(sparkTransport))&&<p>{sparkTransport&&member.role==='Warehouse'?'Ask an Admin, Manager or Logistics staff member to run parcel AI checks in Delivery Monitoring → Before dispatch.':'For parcel AI checks, open Delivery Monitoring and choose Before dispatch.'}</p>}
     {prepared.length ? <label className="field">Prepared shipment
       <select aria-label="Prepared shipment for evidence" value={shipment?.id??''} disabled={!canChangeEvidenceSource(activity)} onChange={event=>{if(canChangeEvidenceSource(activity))setSelected(event.target.value);}}>
         <option value="">Select a prepared shipment…</option>
@@ -37,7 +40,7 @@ export default function PreDispatchEvidence({member,shipments,evidence,onActivit
     {!canChangeEvidenceSource(activity)&&<p role="status">Finish or discard the selected evidence, or recover its saved proof, before choosing another shipment.</p>}
     {error&&<p className="error" role="alert">{error}</p>}
     {shipment&&<div className="pre-dispatch-detail"><h3>{String(shipment.reference)} · Prepared</h3>
-      <EvidenceUpload shipment={shipment} member={member} stage="Pre-dispatch" evidence={records.filter(record=>record.shipmentId===shipment.id)} onActivityChange={report}/>
+      <EvidenceUpload shipment={shipment} member={member} stage="Pre-dispatch" evidence={records.filter(record=>record.shipmentId===shipment.id)} showParcelAi={showParcelAi} onActivityChange={report}/>
     </div>}
   </section>;
 }

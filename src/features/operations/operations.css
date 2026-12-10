@@ -39,3 +39,52 @@
 /* Reviewed Reporting & Verification presentation only. */
 .integrity-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}.integrity-heading h2,.integrity-heading h3{margin:0}.integrity-heading p{margin:.4rem 0 .8rem}.integrity-workflow button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1rem;border:1px solid #b6c1d2;border-radius:8px;background:#fff;color:#1b3b6f;font:inherit;font-weight:600;cursor:pointer}.integrity-workflow button:hover:not(:disabled){background:#edf2fa}.integrity-workflow button:focus-visible,.integrity-technical summary:focus-visible{outline:3px solid #6d28d9;outline-offset:3px}.integrity-workflow button:disabled{opacity:1;background:#eef1f6;border-color:#d6dce7;color:#657087;cursor:not-allowed}.integrity-workflow button.primary.navy{background:#1b3b6f;border-color:#1b3b6f;color:#fff}.integrity-workflow button.integrity-wallet-action{background:#6d28d9;border-color:#6d28d9;color:#fff}.integrity-workflow button.primary:hover:not(:disabled){filter:brightness(.92)}.integrity-workflow button.primary:disabled{background:#e3e6ef;border-color:#d6dce7;color:#657087;filter:none}.integrity-action-choices{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.6rem 0}.integrity-action-choices>div{min-width:0}.integrity-action-choices button{width:100%;white-space:normal}.integrity-action-choices p{margin:.5rem 0 0;color:#626b7c;font-size:.9rem;line-height:1.5}.integrity-status{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .7rem;border:1px solid #c6cdda;border-radius:999px;background:#f0f2f5;color:#465268;font-size:.875rem;font-weight:650;line-height:1.4}.integrity-status::before{content:'';width:.5rem;height:.5rem;background:currentColor;border-radius:50%;flex:none}.integrity-status--Verified,.integrity-status--ready{background:#eaf6ee;color:#1d6538;border-color:#acd3b6}.integrity-status--Pending,.integrity-status--NotRegistered{background:#fff5d8;color:#805400;border-color:#ddc47c}.integrity-status--Unmatched{background:#fff0f0;color:#a1252d;border-color:#e4b7bc}.integrity-status--Unavailable{background:#eef1f6;color:#526078;border-color:#c8d0dc}.integrity-recovery{border-radius:10px;background:#fffbef;border:1px solid #d9c383;padding:1rem;margin:1rem 0}.integrity-recovery .integrity-source-name{font-weight:650;color:#0f2348;font-size:1.05rem}.integrity-technical{margin:.75rem 0;border-top:1px solid #dce1eb;padding:.75rem 0}.integrity-technical summary{cursor:pointer;font-weight:600;color:#1b3b6f;min-height:36px;padding:.4rem 0;list-style:revert}.integrity-technical dl{margin:.5rem 0}.integrity-technical dt{font-weight:600;margin-top:.8rem}.integrity-technical dd{margin:.2rem 0;overflow-wrap:anywhere}.integrity-feedback{padding:.85rem 1rem;border-radius:8px;border:1px solid #b8cbe9;background:#edf3fc;color:#1b3b6f}.integrity-feedback--pending{background:#fff5d8;border-color:#ddc47c;color:#805400}.integrity-feedback--error{background:#fff0f0;border-color:#e4b7bc;color:#a1252d}.integrity-recovery>p{line-height:1.6}.integrity-workflow .integrity-row button{flex-shrink:0}.integrity-workflow .operations-form>small{grid-column:1/-1;line-height:1.5;color:#626b7c}@media(max-width:640px){.integrity-action-choices{grid-template-columns:1fr}.integrity-heading{gap:.5rem}.integrity-actions button{width:100%}.integrity-workflow{padding:1rem}.integrity-workflow .integrity-row{flex-direction:column;align-items:stretch}.integrity-workflow .integrity-row>div{width:100%}.integrity-workflow .integrity-row button{width:100%}}
 .integrity-workflow .integrity-row .integrity-status{white-space:nowrap}.integrity-workflow .integrity-feedback{color:#1b3b6f}.integrity-workflow .integrity-feedback--pending{color:#805400}.integrity-workflow .integrity-feedback--error{color:#a1252d}.integrity-workflow button.primary.navy:hover:not(:disabled){background:#16325f}.integrity-workflow button.integrity-wallet-action:hover:not(:disabled){background:#5b21b6}
+
+.integrity-explainer {
+  margin: .25rem 0 1rem;
+  padding: 1rem;
+  border: 1px solid #d6dceb;
+  border-radius: .75rem;
+  background: #f7f8fc;
+}
+.integrity-explainer h3 { margin: 0 0 .35rem; }
+.integrity-explainer p { max-width: 76ch; }
+.integrity-sample-facts,.integrity-sample-hashes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr));
+  gap: .75rem;
+  margin: .75rem 0;
+}
+.integrity-sample-hashes { grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); }
+.integrity-sample-facts > div,.integrity-sample-hashes > div {
+  min-width: 0;
+  padding: .65rem .75rem;
+  background: #fff;
+  border: 1px solid #d6dceb;
+  border-radius: .5rem;
+}
+.integrity-sample dt { font-size: .875rem; color: #425575; }
+.integrity-sample dd { margin: .25rem 0 0; }
+.integrity-sample-result { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+
+.integrity-detail{box-sizing:border-box}
+.integrity-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem}
+.integrity-dialog-heading h3{margin:0;font-size:1.25rem;line-height:1.25}
+.integrity-dialog-heading button{flex:none}
+.integrity-observation h4{margin:0 0 .6rem;color:#0f2348;font-size:1rem}
+.integrity-observation-result{padding:1rem;background:#f5f7fb;border:1px solid #d6dceb;border-radius:.65rem}
+.integrity-observation-result h4{display:inline;margin-right:.6rem}
+.integrity-observation-result p{margin:.55rem 0 0;max-width:63ch}
+.integrity-observation-reference{padding:1rem 0 .25rem}
+.integrity-observation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1rem;margin:0}
+.integrity-observation-grid>div{min-width:0}
+.integrity-observation-grid dt{color:#425575;font-weight:650;font-size:.875rem;margin:0}
+.integrity-detail .integrity-observation-grid dd{margin:.2rem 0 0;overflow-wrap:anywhere}
+.integrity-observation-id,.integrity-observation-wide{grid-column:1/-1}
+.integrity-observation-technical{margin:.65rem 0 0;padding:0}
+.integrity-observation-technical summary{min-height:44px;align-content:center}
+.integrity-observation-technical pre{margin:.35rem 0 0;padding:.65rem;background:#f5f7fb;border-radius:.4rem}
+@media(max-width:480px){
+ .integrity-dialog-heading h3{font-size:1.1rem}
+ .integrity-observation-grid{grid-template-columns:1fr}
+}

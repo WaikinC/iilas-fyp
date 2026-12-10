@@ -5,10 +5,6 @@ import { collection, onSnapshot, query, QueryDocumentSnapshot, where } from "fir
 import { createUserWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, User } from "firebase/auth";
 import { AlertCircle, Box, ChevronRight, ClipboardList, Edit2, Eye, EyeOff, ImagePlus, LayoutDashboard, LogOut, MapPin, Menu, Package, Plus, Route, Search, ShieldCheck, ShoppingCart, Trash2, Truck, Users, Warehouse, X } from "lucide-react";
 import { auth, configured, db, deleteRecord, saveRecord } from "@/lib/firebase";
-import {Link} from 'react-router-dom';
-import {appRoutePath} from '../lib/appRoutes';
-import {AppRouter,useAppNavigation,useNavigationGuard} from '../src/features/navigation/AppNavigation';
-import './navigation.css';
 const Dashboard=lazy(()=>import("./Dashboard"));
 import {matchesCatalogue} from "../lib/catalogueFilters";
 import Field from "../src/components/FormField";
@@ -35,8 +31,7 @@ const blankProduct: ProductInput = {name:"",sku:"",barcode:"",category:"",locati
 const text = (record:RecordData|null,key:string) => { const value=record?.[key]; return typeof value==="string"||typeof value==="number"?String(value):""; };
 const docRecord = (snap:QueryDocumentSnapshot):RecordData => ({id:snap.id,...snap.data()}) as RecordData;
 
-export default function Home(){return <AppRouter><AuthenticatedHome/></AppRouter>;}
-function AuthenticatedHome() {
+export default function Home() {
   const [user,setUser]=useState<User|null>(null);
   const [checkingAuth,setCheckingAuth]=useState(true);
   useEffect(()=>auth?onAuthStateChanged(auth,current=>{setUser(current);setCheckingAuth(false)}):undefined,[]);
@@ -79,8 +74,7 @@ function ErrorBox({text,onDismiss}:{text:string;onDismiss?:()=>void}){return <di
 function ModalError({text,onDismiss}:{text:string;onDismiss:()=>void}){const errorRef=useRef<HTMLDivElement>(null);useEffect(()=>{errorRef.current?.scrollIntoView({behavior:"smooth",block:"center"});errorRef.current?.focus()},[text]);return <div ref={errorRef} className="wide modal-error-anchor" tabIndex={-1}><ErrorBox text={text} onDismiss={onDismiss}/></div>}
 
 function Workspace({user,member}:{user:User;member:Membership}){
-  const routing=useAppNavigation()!,tab=routing.route.module as Tab;
-  const [products,setProducts]=useState<RecordData[]>([]),[shipments,setShipments]=useState<RecordData[]>([]),[stockMovements,setStockMovements]=useState<RecordData[]>([]),[handovers,setHandovers]=useState<RecordData[]>([]),[activities,setActivities]=useState<RecordData[]>([]),[error,setError]=useState(""),[notice,setNotice]=useState(""),[dataLoading,setDataLoading]=useState(true);
+  const [tab,setTab]=useState<Tab>("dashboard"),[products,setProducts]=useState<RecordData[]>([]),[shipments,setShipments]=useState<RecordData[]>([]),[stockMovements,setStockMovements]=useState<RecordData[]>([]),[handovers,setHandovers]=useState<RecordData[]>([]),[activities,setActivities]=useState<RecordData[]>([]),[error,setError]=useState(""),[notice,setNotice]=useState(""),[dataLoading,setDataLoading]=useState(true);
   const [productFilter,setProductFilter]=useState<ProductFilter>("all");
   const [navOpen,setNavOpen]=useState(false),[finderOpen,setFinderOpen]=useState(false);
   const navigation=useRef<HTMLElement>(null),content=useRef<HTMLElement>(null);
@@ -92,16 +86,14 @@ function Workspace({user,member}:{user:User;member:Membership}){
   useEffect(()=>{if(!db)return;let live=true;const seen=new Set<string>();const feed=(key:keyof ShipmentSources,error="")=>{if(live)setShipmentSources(s=>({...s,[key]:{loading:false,error}}));};const ready=(kind:string)=>{seen.add(kind);if(live&&seen.size===5)setDataLoading(false)};const newest=(key:string)=>(a:RecordData,b:RecordData)=>Number((b[key] as {seconds?:number})?.seconds??0)-Number((a[key] as {seconds?:number})?.seconds??0);const listen=(kind:string,key:keyof ShipmentSources|undefined,set:(rows:RecordData[])=>void,date:string)=>onSnapshot(query(collection(db!,kind),where("ownerId","==",member.workspaceId)),s=>{if(!live)return;set(s.docs.map(docRecord).sort(newest(date)));if(key)feed(key);ready(kind);},e=>{if(!live)return;setError(e.message);if(key)feed(key,e.message);ready(kind);});const stops=[listen("products","products",setProducts,"updatedAt"),listen("shipments","shipments",setShipments,"updatedAt"),listen("auditLogs","activities",setActivities,"at"),listen("stockMovements",undefined,setStockMovements,"createdAt"),listen("warehouseHandovers","handovers",setHandovers,"updatedAt")];return()=>{live=false;stops.forEach(stop=>stop());};},[user.uid,member.workspaceId]);
   const can=(roles:string[])=>roles.includes(member.role);
   const visibleProducts=products.filter(product=>product.archived!==true);
-  useNavigationGuard(`workspace-${member.uid}-${member.version}`,{check:(_next,allow,cancel)=>{const leave=()=>{if(editingProduct!==undefined){if(!window.confirm('Leave the product form? Unsaved changes will be lost.')){cancel();return;}setEditingProduct(undefined);}setError('');setNotice('');setNavOpen(false);setFinderOpen(false);allow();};if(tab==='shipments'&&shipmentExitGuard.current){shipmentExitGuard.current(leave,cancel);return;}leave();},beforeUnload:()=>editingProduct!==undefined||Boolean(shipmentExitGuard.current?.beforeUnload?.())});
-  const navigate=(next:Tab,nextProductFilter:ProductFilter="all")=>{setProductFilter(next==="products"?nextProductFilter:"all");if(routing.route.path===appRoutePath(next)){setNavOpen(false);setFinderOpen(false);}routing.go(next);};
-  useEffect(()=>{window.scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>content.current?.focus());},[routing.route.path]);
+  const navigate=(next:Tab,nextProductFilter:ProductFilter="all")=>{const leave=()=>{setProductFilter(next==="products"?nextProductFilter:"all");setTab(next);setError("");setNotice("");setNavOpen(false);setFinderOpen(false);window.scrollTo({top:0,behavior:"instant"})};if(tab==="shipments"&&next!=="shipments"&&shipmentExitGuard.current){shipmentExitGuard.current(leave);return;}leave();};
   const saved=(message:string)=>{setError("");setNotice(message)};
   const current=modules.find(m=>m.id===tab)!;
   return <div className="app-shell">
     <a className="skip-link" href="#main-content">Skip to main content</a>
     {navOpen&&<button className="navigation-backdrop" tabIndex={-1} aria-label="Close navigation" onClick={()=>setNavOpen(false)}/>}
     <aside id="app-navigation" ref={navigation} className={`sidebar ${navOpen?'is-open':''}`} role={navOpen?'dialog':undefined} aria-modal={navOpen?true:undefined} aria-label="Application navigation" tabIndex={-1}><div className="side-brand"><Brand/><button className="drawer-close" aria-label="Close menu" onClick={()=>setNavOpen(false)}><X size={20}/></button></div>
-      <nav className="primary-navigation" aria-label="Primary navigation">{['Overview','Inventory','Logistics','Shared services'].map(group=><div key={group}>{group!=='Overview'&&<p className="nav-group">{group}</p>}{modules.filter(m=>m.group===group&&(member.role==='Admin'||m.id!=='team')).map(m=><Link key={m.id} to={appRoutePath(m.id)} onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&routing.route.path===appRoutePath(m.id)){setNavOpen(false);setFinderOpen(false);}}} className={`nav-item ${tab===m.id?'active':''}`} aria-current={tab===m.id?'page':undefined}><m.icon size={18}/><span>{m.label}</span></Link>)}</div>)}</nav>
+      <nav className="primary-navigation" aria-label="Primary navigation">{['Overview','Inventory','Logistics','Shared services'].map(group=><div key={group}>{group!=='Overview'&&<p className="nav-group">{group}</p>}{modules.filter(m=>m.group===group&&(member.role==='Admin'||m.id!=='team')).map(m=><button key={m.id} className={`nav-item ${tab===m.id?'active':''}`} aria-current={tab===m.id?'page':undefined} onClick={()=>navigate(m.id)}><m.icon size={18}/><span>{m.label}</span></button>)}</div>)}</nav>
       <div className="sidebar-bottom"><div className="sidebar-account"><span className="avatar">{(member.displayName||user.email||'U').slice(0,2).toUpperCase()}</span><div><b>{member.displayName||user.email}</b><small>{member.role} access</small></div></div><button onClick={()=>auth&&signOut(auth)}><LogOut size={16}/>Sign out</button></div>
     </aside>
     <section className="main-column" inert={navOpen}><header className="topbar"><div className="topbar-leading"><button className="menu-toggle" aria-label="Open menu" aria-expanded={navOpen} aria-controls="app-navigation" onClick={()=>setNavOpen(true)}><Menu size={22}/></button><div className="crumbs"><span>{current.group}</span><ChevronRight size={14}/><b>{current.label}</b></div></div><div className="top-actions"><button className="module-search-trigger" aria-label="Find a module" onClick={()=>setFinderOpen(true)}><Search size={17}/><span>Find a module</span></button><span className="shared-indicator"><i/>Shared system</span><span className="role-badge">{member.role}</span></div></header>

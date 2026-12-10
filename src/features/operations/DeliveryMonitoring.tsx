@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {collection,onSnapshot,query,where} from 'firebase/firestore';
-import {db} from '../../../lib/firebase';
+import {db,demoEnvironment} from '../../../lib/firebase';
 import {workspaceCommand} from '../../../lib/workspace';
 import type {Membership} from '../workspace/WorkspaceGate';
 import Pagination,{usePagination} from '../../components/Pagination';
@@ -28,10 +28,14 @@ function DeliveryBody({member,shipments}:{member:Membership;shipments:DeliveryRo
  function back(){if(blocker)return;setSelected('');requestAnimationFrame(()=>{const button=document.getElementById(opener.current);if(button&&button.getClientRects().length)button.focus();else queueHeading.current?.focus();});}
  async function command(action:string,input:object,current:()=>boolean,publish=current){if(busyRef.current||!current())return false;busyRef.current=true;setBusy(true);setError('');setNotice('');try{await workspaceCommand(action,input);if(publish())setNotice('Saved successfully.');return true;}catch(e){if(publish())setError(e instanceof Error?e.message:'Unable to save.');return false;}finally{busyRef.current=false;setBusy(false);}}
  const sourceError=[deliveries,locations,approvals,evidence].some(x=>x.error),hasSelection=all.some(x=>x.shipment.id===selected);
+ const canOpenPreparedEvidence=['Admin','Manager','Logistics'].includes(member.role)
+  ||(demoEnvironment.mode==='local-emulator'&&member.role==='Warehouse');
  return <DeliveryWorkspaceView area={area} onAreaChange={chooseArea} idPrefix="delivery" feedback={<>{error&&<p role="alert" className="error">{error}</p>}{notice&&<p role="status" className="success-notice">{notice}</p>}{sourceError&&<p role="alert" className="error">Unable to load some records. Check your connection and account access.</p>}{blocker&&<p className="delivery-attention" role="status">An evidence task is active. <button onClick={()=>{setArea(blocker.stage==='Pre-dispatch'?'prepared':'deliveries');if(blocker.stage==='Delivery')setSelected(blocker.shipmentId);}}>Return to active evidence</button></p>}</>} recovery={<DeliveryRiskRecovery member={member} onRecovered={refresh}/>} panels={{
  deliveries:<><section className="module-card operations-card" hidden={hasSelection}><h2 ref={queueHeading} tabIndex={-1}>Deliveries</h2><div className="delivery-filters"><label>Search deliveries<input value={filters.search} onChange={e=>{setFilters(f=>({...f,search:e.target.value}));page.setPage(1);}} placeholder="Reference, recipient or destination"/></label><label>Delivery status<select value={filters.status} onChange={e=>{setFilters(f=>({...f,status:e.target.value}));page.setPage(1);}}><option value="">All statuses</option>{['Dispatched','In Transit','Attempt Failed','Delivered','Returned','Unknown'].map(s=><option key={s}>{s}</option>)}</select></label></div><DeliveryQueue rows={page.pageItems} loading={deliveries.loading} error={deliveries.error?'Unable to load delivery records. Check your connection and account access.':''} onOpen={open}/><Pagination {...page} label="Deliveries"/></section>{selected&&!hasSelection&&<p role="status">The selected shipment is no longer available in your authorised deliveries.</p>}{all.map(entry=><DeliveryShipmentContext key={entry.shipment.id} entry={entry} location={locations.records.find(l=>l.id===entry.shipment.id)} evidence={evidence.records.filter(e=>e.shipmentId===entry.shipment.id)} member={member} visible={area==='deliveries'&&entry.shipment.id===selected} busy={busy} onBack={back} command={command} onActivityChange={report} onRecoveryChange={refresh} refreshKey={revision}/>)}</>,
  reviews:<DeliveryRiskReviewQueue member={member} showLocalRecovery={false} onRecoveryChange={refresh} refreshKey={revision}/>,
- prepared:['Admin','Manager','Logistics'].includes(member.role)?<PreDispatchEvidence member={member} shipments={shipments} evidence={evidence.records} onActivityChange={report}/>:<p>Your role allows viewing delivery records. Pre-dispatch evidence is managed by Logistics.</p>,
+ prepared:canOpenPreparedEvidence
+  ?<PreDispatchEvidence member={member} shipments={shipments} evidence={evidence.records} showParcelAi onActivityChange={report}/>
+  :<p>Your role allows viewing delivery records. Pre-dispatch evidence is managed by Logistics.</p>,
  customers:['Admin','Manager','Logistics'].includes(member.role)?<CustomerShipmentAccess member={member} shipments={shipments}/>:<p>Customer access is managed by Logistics, an Admin or a Manager.</p>
  }}/>;
 }

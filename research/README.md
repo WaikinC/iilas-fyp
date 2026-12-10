@@ -1,51 +1,6 @@
+> **Research navigation, 19 November 2026.** Open [START_HERE.md](START_HERE.md) or the local [_START_HERE folders](_START_HERE/) to browse models, training scripts, datasets, accuracy results and application serving code.
+
 # IILAS research workflows
-
-## Schedule-based inventory model and expanded delivery benchmark — 6 November 2026
-
-The [inventory schedule experiment](INVENTORY_SCHEDULE_PROTOCOL_2026-11-06.md) trained two Random Forests on the same 180 simulated families. Eight supervised development fits completed. The two final models were frozen before scoring 240 scenarios from 60 reserved families once.
-
-| Inventory result on the same holdout | Fourteen-input baseline | Nineteen-input schedule model |
-| --- | ---: | ---: |
-| Accuracy | 65.00% (156/240) | 81.67% (196/240) |
-| Macro-F1 | 0.4963 | 0.7735 |
-| Critical precision | 24.00% (6/25) | 80.00% (20/25) |
-| Critical recall | 21.43% (6/28) | 71.43% (20/28) |
-| Critical cases called Normal | 6 | 0 |
-| False alerts on Normal cases | 28/149 | 18/149 |
-
-The candidate used five additional summaries of known replenishment and commitment schedules. Both arms used the same generated 14-day outcome labels. The candidate still rated eight Critical cases as Reorder Risk. The figures apply to this fresh simulator and are separate from the previous prototype's reported test. Independent warehouse outcomes remain the qualification step. The ignored development and evaluation receipts are in the worktree under `research/datasets/inventory-schedule-v3-*-20261106`. The evaluation confusion matrices were independently reconstructed from the sealed prediction packets.
-
-The [expanded Olist benchmark](OLIST_CONDITIONAL_EXPERIMENT_2026-10-20.md) completed 13 supervised development fits in 99.88 seconds. The Random Forest comparison uses the same 13,445 previously observed validation orders, including 1,280 late orders. Balanced macro-F1 selected the expanded RF at threshold 0.47.
-
-| Olist validation result | Four-input RF | Ten-input RF |
-| --- | ---: | ---: |
-| Accuracy | 79.49% | 81.00% |
-| Macro-F1 | 0.5068 | 0.5593 |
-| Late precision | 10.90% (206/1,890) | 18.52% (375/2,025) |
-| Late recall | 16.09% (206/1,280) | 29.30% (375/1,280) |
-| False alerts | 1,684 | 1,650 |
-
-The six extra features describe basket size, recorded amounts and coarse seller/customer geography. The local research invocation treated these as purchase-time proxies under the protocol's unverified retrospective assumptions. These figures are development evidence about historical binary calendar lateness. The model still missed 905 late orders. The final Olist confirmation set remains reserved, and no app model was promoted. The ignored run `research/datasets/olist-v2-development-20261106` contains both bootstrap comparisons and the exact native fit ledger. Source, run and prediction seals were verified before reporting.
-
-## Inventory and delivery model development checks — 6 November 2026
-
-These are development comparisons using previously seen validation data. The app continues to serve the frozen models. The parcel study is separate.
-
-| Comparison | Accuracy | Macro-F1 | Critical or High precision | Critical or High recall |
-| --- | ---: | ---: | ---: | ---: |
-| Delivery RF baseline, synthetic validation | 96.67% | 0.9700 | 97.22% | 100% |
-| Delivery RF plus two timing inputs, same validation | 100% | 1.0000 | 100% | 100% |
-| Inventory RF14 argmax, pooled development folds | 79.72% | 0.7927 | 77.24% | 86.25% |
-| Inventory RF14 Critical threshold 0.50, same folds | 79.58% | 0.7935 | 78.77% | 83.47% |
-| Inventory RF14 Critical threshold 0.40, same folds | 79.48% | 0.7829 | 74.25% | 92.50% |
-
-**Delivery.** One supervised Random Forest fit used the original 840 training rows and the same RF settings, with two additional columns derived from the existing inputs: promised duration minus elapsed time, and elapsed time divided by promised duration. On the same 180 validation rows across 45 families it corrected six errors and made zero new ones. These timing features express relationships used by the synthetic label policy, so the improvement measures policy agreement. The one-off display wrapper looked for a field absent from its supervisor receipt and exited after the successful worker. The retained receipt shows exit code 0, 10.77 seconds and 170.2 MiB peak sampled RSS. The comparison and stopped worker were checked separately. This trial left the previously consumed TEST rows unread and saved no candidate model file. Private reproduction script, protocol and aggregate result are in the worktree's ignored `research/datasets/delivery-timing-trial-20261106/`.
-
-**Inventory.** Run `python -B research/inventory_context_threshold_audit.py <path-to-inventory-simulation-v2>` to compare the default argmax with fifteen thresholds using 2,880 saved predictions from 240 development families. Each row is scored by the model that held its family out during training. A threshold of 0.50 raised Critical precision but increased Critical-as-Normal misses from 62 to 77. A threshold of 0.40 reduced those misses to 32 but increased alerts on Normal cases from 150 to 182. Keep argmax for the demo. A follow-up experiment should test factual quantities covered before each deadline and use fresh independently labelled cases before changing alerts. The prior 720-row held-out result is separate from this sweep.
-
-**Olist delivery benchmark.** The no-fit preparation verifies 10 purchase-time candidate inputs on the same 32,245 training and 13,445 validation orders as V1, including the original exclusion counts and unit weights. It excludes reserved confirmation orders before interpreting their outcomes or building their features. The MSI Windows Job completed in 14.17 seconds at 386.7 MiB peak sampled RSS, with zero fits and zero confirmation scores. Run `python -B research/olist_v2_prepare.py prepare --acknowledge-retrospective-assumptions` once in a checkout with the canonical ignored source and V1 artifacts. Its exclusive preparation claim and sealed receipt are local. Basket/amount/profile availability at purchase is a conditional assumption. The next implementation is the registered 13-fit development comparison with balanced macro-F1. [Olist V2 protocol](OLIST_CONDITIONAL_EXPERIMENT_2026-10-20.md)
-
-**Weather and ETA experiment.** Retain the shipment, promised arrival, prediction timestamp, available operational facts and road ETA computed by that time. Join hourly rain/gust forecasts or MET Malaysia warnings only when a recorded capture or verified publication time establishes availability by the prediction timestamp and the valid period covers the expected route segment. Mark missing context explicitly. Use later recorded delivery outcomes for evaluation, with all snapshots from a shipment kept together and the last shipment period reserved. Compare the same cohort under current facts, facts plus ETA slack, and facts plus ETA slack and weather. Report macro-F1 and precision/recall for the most severe class where independently labelled. Historical Olist is a separate binary late-order benchmark and predates the available archived Open-Meteo individual runs. [Open-Meteo forecast archive](https://open-meteo.com/en/docs/single-runs-api) · [MET Malaysia weather API](https://developer.data.gov.my/realtime-api/weather)
 
 ## Delivery-risk FYP demonstration verified — 25 October 2026
 

@@ -108,45 +108,18 @@ function AnalysisContext({member,shipment,evidence,stage}:Props&{stage:EvidenceS
   }
   const analyses=[...saved.values()].sort((left,right)=>right.createdAt-left.createdAt);
   const canReview=member.active&&member.status==='Approved'&&['Admin','Manager'].includes(member.role);
-  return <section className="parcel-analysis" aria-label="Parcel photo analysis">
-    <h4>Parcel photo analysis</h4>
-    <p>Operational parcel analysis requires an evaluated, accepted model. Local evaluation records experimental observations for this registered photo. Every inference needs human review; a photo shows only visible parcel faces.</p>
-    {recovery.error&&<p className="error" role="alert">{recovery.error}</p>}
-    {loading&&<p role="status">Loading saved analyses…</p>}
-    <div className="evidence-actions">
-      {allowed&&!pending&&recovery.client&&<button type="button" disabled={busy||loading} onClick={()=>void run(()=>recovery.client!.submit())}>{busy?'Requesting…':'Request analysis'}</button>}
-      {pending&&recovery.client&&<button type="button" disabled={busy} onClick={()=>void run(()=>recovery.client!.check())}>{busy?'Checking…':'Check outcome'}</button>}
-    </div>
-    {pending&&<p role="status">A saved request needs an outcome check. Its operation ID is preserved in this tab; checking does not automatically start a replacement.</p>}
-    {!allowed&&<p>{knownStage(evidence.stage)?'Historical results remain readable. Your current role, assignment or shipment stage does not allow a new analysis.':'Stage not recorded. This legacy photo cannot start a new analysis.'}</p>}
-    {result?.state==='Busy'&&<p role="status">{parcelAnalysisReasonMessage(result.reasonCode)} Check outcome to inspect saved analysis {result.analysisId}.</p>}
-    {error&&<p className="error" role="alert">{error}</p>}
-    {notice&&<p role="status">{notice}</p>}
-    {!loading&&analyses.length===0&&!pending&&<p>No saved analysis for this photo.</p>}
-    {analyses.map(record=><article className="parcel-analysis-outcome" key={`${record.analysisId}:${record.version}`}>
+  const olderAnalyses=analyses.slice(1);
+  const showOlderByDefault=olderAnalyses.some(record=>record.state==='Running');
+  function renderAnalysis(record:ParcelAnalysisPublic){
+    return <article className="parcel-analysis-outcome" key={`${record.analysisId}:${record.version}`}>
       <h5>{record.state}{record.label!==null?`: ${record.label}`:''}</h5>
-      {record.model?.evaluationKind==='local-experimental'&&<p className="parcel-review-required">Local experimental observation · No operational acceptance. Human review records this image only; it does not approve the model or trigger operational decisions.</p>}
-      {record.reasonCode&&<p>{parcelAnalysisReasonMessage(record.reasonCode)}</p>}
+      {record.model?.evaluationKind==='local-experimental'&&<p className="parcel-review-required">Local experimental observation · No operational acceptance</p>}
+      {record.reasonCode&&<p>{parcelAnalysisReasonMessage(record.reasonCode)}
+        {record.reasonCode==='service-unavailable'&&allowed?' Check that the IILAS demo services are running, then request analysis again.':''}</p>}
       {record.state==='Running'&&<p role="status">Analysis is running. Select Check outcome to refresh; no background retry is scheduled.</p>}
-      <dl className="parcel-evidence-details">
-        <div><dt>Analysis</dt><dd>{record.analysisId}</dd></div><div><dt>Evidence / version</dt><dd>{record.evidenceId} / {record.evidenceVersion}</dd></div>
-        <div><dt>Recorded stage</dt><dd>{record.stage}</dd></div><div><dt>Source</dt><dd>{record.captureSource==='camera'?'Camera (declared)':'File selection (declared)'}</dd></div>
-        <div><dt>Requested</dt><dd>{recordedTime(record.createdAt)}</dd></div><div><dt>Completed</dt><dd>{recordedTime(record.completedAt)}</dd></div>
-        <div><dt>Lease expires</dt><dd>{recordedTime(record.expiresAt)}</dd></div>
-        {record.capturedAtClient&&<div><dt>Client capture time</dt><dd>{new Date(record.capturedAtClient).toLocaleString()} (unverified device clock)</dd></div>}
-      </dl>
-      <code>Image SHA-256: {record.evidenceSha256}</code>
-      {!(record.stage==='Pre-dispatch'&&shipment.status==='Prepared'||record.stage==='Delivery'&&shipment.status==='Dispatched')&&<p>Historical stage assessment; this does not describe the shipment’s current condition.</p>}
-      {record.model&&<details><summary>Model and result provenance</summary>
-        <p>{record.model.model} · {record.model.preprocessing} · Contrast: {record.model.contrast}</p>
-        <dl className="parcel-evidence-details"><div><dt>Model version</dt><dd>{record.model.modelVersion}</dd></div><div><dt>Selection SHA-256</dt><dd>{record.model.selectionSha256}</dd></div><div><dt>Evaluation SHA-256</dt><dd>{record.model.evaluationSha256}</dd></div><div><dt>Acceptance SHA-256</dt><dd>{record.model.acceptanceSha256??'No operational acceptance'}</dd></div>{record.model.evaluationKind==='local-experimental'&&<div><dt>Local evaluation manifest SHA-256</dt><dd>{record.model.evaluationManifestSha256}</dd></div>}<div><dt>Service request</dt><dd>{record.serviceRequestId}</dd></div></dl>
-        {record.probabilities&&<p>Normal score {(record.probabilities[0]*100).toFixed(1)}%; Damaged score {(record.probabilities[1]*100).toFixed(1)}%. Confidence is uncalibrated, not a measured probability of correctness.</p>}
-        <p>Model processing: {record.processingTimeMs} ms. Service total: {record.totalProcessingTimeMs} ms.</p>
-      </details>}
+      {!(record.stage==='Pre-dispatch'&&shipment.status==='Prepared'||record.stage==='Delivery'&&shipment.status==='Dispatched')&&<p>Historical result from an earlier shipment stage.</p>}
       {record.humanReviewRequired&&<p className="parcel-review-required">Human review required</p>}
-      <p>Review: {record.reviewStatus}</p>
-      {record.reviewNotes&&<p>Review notes: {record.reviewNotes}</p>}
-      {record.reviewedBy&&<p>Reviewed by {record.reviewedBy} · {recordedTime(record.reviewedAt)}</p>}
+      {record.reviewStatus!=='Pending'&&record.reviewStatus!=='NotRequired'&&<p>Review: {record.reviewStatus}</p>}
       {record.state==='Running'&&!pending&&<button type="button" disabled={busy} onClick={()=>void run(async()=>safeSavedOutcome(await workspaceCommand('resolveParcelAnalysis',{analysisId:record.analysisId}),record.analysisId))}>Check saved outcome</button>}
       {recovery.client&&(record.actorUid===member.uid||canReview)&&(record.state==='Running'||pending&&['Expired','Stale'].includes(record.state))&&<button type="button" disabled={busy} onClick={()=>void closeInterrupted(record)}>Close interrupted request</button>}
       {canReview&&record.reviewStatus==='Pending'&&['Predicted','Abstained'].includes(record.state)&&<form className="parcel-analysis-review" onSubmit={event=>{
@@ -158,8 +131,60 @@ function AnalysisContext({member,shipment,evidence,stage}:Props&{stage:EvidenceS
       }}>
         <label>Parcel review notes<textarea aria-label="Parcel review notes" name="notes" required minLength={3} maxLength={240} disabled={busy}/></label>
         {record.state==='Predicted'?<label>Decision<select aria-label="Parcel review decision" name="decision" disabled={busy}><option value="Accepted">Accept</option><option value="Rejected">Reject</option></select></label>:<p>Record manual inspection notes. Review keeps the AI label empty.</p>}
-        <button disabled={busy}>Record human review</button>
+        <button type="submit" className="primary navy" disabled={busy}>Record human review</button>
       </form>}
-    </article>)}
+      <details>
+        <summary>Technical details</summary>
+        <div className="parcel-detail-groups">
+          <section className="parcel-detail-group">
+            <h6>Photo</h6>
+            <dl>
+              <div><dt>Shipment stage</dt><dd>{record.stage}</dd></div>
+              <div><dt>Source</dt><dd>{record.captureSource==='camera'?'Camera (reported)':'Uploaded file (reported)'}</dd></div>
+              {record.capturedAtClient&&<div><dt>Camera time (unverified)</dt><dd>{recordedTime(Date.parse(record.capturedAtClient))}</dd></div>}
+            </dl>
+          </section>
+          <section className="parcel-detail-group">
+            <h6>Analysis</h6>
+            <dl>
+              <div><dt>Requested</dt><dd>{recordedTime(record.createdAt)}</dd></div>
+              <div><dt>Completed</dt><dd>{recordedTime(record.completedAt)}</dd></div>
+              {record.model&&<div><dt>Model</dt><dd>{record.model.model}</dd></div>}
+              {record.probabilities&&<>
+                <div><dt>Normal score</dt><dd>{(record.probabilities[0]*100).toFixed(1)}%</dd></div>
+                <div><dt>Damaged score</dt><dd>{(record.probabilities[1]*100).toFixed(1)}%</dd></div>
+              </>}
+            </dl>
+            {record.probabilities&&<p>Scores show how strongly the model favored each result.</p>}
+          </section>
+          {(record.reviewNotes||record.reviewedAt!==null)&&<section className="parcel-detail-group">
+            <h6>Review</h6>
+            {record.reviewedAt!==null&&<dl><div><dt>Reviewed on</dt><dd>{recordedTime(record.reviewedAt)}</dd></div></dl>}
+            {record.reviewNotes&&<p>{record.reviewNotes}</p>}
+          </section>}
+        </div>
+      </details>
+    </article>;
+  }
+  return <section className="parcel-analysis" aria-label="Parcel photo analysis">
+    <h4>Parcel photo analysis</h4>
+    <p>Checks the visible sides of the parcel. A person reviews the result.</p>
+    {recovery.error&&<p className="error" role="alert">{recovery.error}</p>}
+    {loading&&<p role="status">Loading saved analyses…</p>}
+    <div className="evidence-actions">
+      {allowed&&!pending&&recovery.client&&<button type="button" className="primary navy" disabled={busy||loading} onClick={()=>void run(()=>recovery.client!.submit())}>{busy?'Requesting…':'Request analysis'}</button>}
+      {pending&&recovery.client&&<button type="button" disabled={busy} onClick={()=>void run(()=>recovery.client!.check())}>{busy?'Checking…':'Check outcome'}</button>}
+    </div>
+    {pending&&<p role="status">Use Check outcome to recover the request saved in this tab.</p>}
+    {!allowed&&<p>{knownStage(evidence.stage)?'You can view saved analyses for this photo.':'This photo has no recorded shipment stage.'}</p>}
+    {result?.state==='Busy'&&<p role="status">{parcelAnalysisReasonMessage(result.reasonCode)} Select Check outcome to see its status.</p>}
+    {error&&<p className="error" role="alert">{error}</p>}
+    {notice&&<p role="status">{notice}</p>}
+    {!loading&&analyses.length===0&&!pending&&<p>No saved analysis for this photo.</p>}
+    {analyses[0]&&renderAnalysis(analyses[0])}
+    {olderAnalyses.length>0&&<details className="parcel-analysis-history" open={showOlderByDefault||undefined}>
+      <summary>Earlier analyses ({olderAnalyses.length})</summary>
+      {olderAnalyses.map(renderAnalysis)}
+    </details>}
   </section>;
 }

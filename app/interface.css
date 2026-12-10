@@ -414,3 +414,30 @@ tr:hover td { background: #f8f9fd; }
 .stock-location-list summary { color: var(--navy); cursor: pointer; }
 .stock-correction-reference { overflow-wrap: anywhere; font-size: 12px; }
 .stock-card td:last-child { white-space: normal; }
+
+/* Defaults for plain controls inside work areas. Dedicated control styles can override these. */
+:where(.operations-page,.stock-workspace,.warehouse-page,.shipments-workspace,.customer-portal,.inventory-risk-modal,.record-creation-recovery)
+  :where(button:not([class]):not([role="tab"])) {
+  appearance: none;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid #77869e;
+  border-radius: 8px;
+  background: #fff;
+  color: #1b3b6f;
+  font-weight: 600;
+}
+:where(.operations-page,.stock-workspace,.warehouse-page,.shipments-workspace,.customer-portal,.inventory-risk-modal,.record-creation-recovery)
+  :where(button:not([class]):not([role="tab"]):hover:not(:disabled)) {
+  background: #eef2fa;
+}
+:where(.operations-page,.stock-workspace,.warehouse-page,.shipments-workspace,.customer-portal,.inventory-risk-modal)
+  :where(label > :is(input:not([class], [type="checkbox"], [type="radio"], [type="hidden"], [type="file"], [type="range"], [type="color"], [type="button"], [type="submit"], [type="reset"]), select:not([class]), textarea:not([class]))) {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #77869e;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f1828;
+}

@@ -3,7 +3,7 @@ import {writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {validateDeviceMappingPlan} from './mobile-build.mjs';
-import {mobileEvidenceDirectory} from './mobile-test-output.mjs';
+import {mobileEvidenceDirectory} from './mobile-runtime-output.mjs';
 const adb='C:/Users/Home/AppData/Local/Android/Sdk/platform-tools/adb.exe';
 export function androidDevices(){return execFileSync(adb,['devices'],{encoding:'utf8',windowsHide:true}).split(/\r?\n/).slice(1).filter(x=>x.trim()).map(x=>{const [serial,state]=x.trim().split(/\s+/);return {serial,state};});}
 export async function prepareDevice(serial){

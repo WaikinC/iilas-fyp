@@ -1,12 +1,24 @@
 import {createContext,useCallback,useContext,useEffect,useLayoutEffect,useMemo,useRef,type ReactNode} from 'react';
-import {createBrowserRouter,RouterProvider,useBlocker,useBeforeUnload,useLocation,useNavigate,Navigate,type BlockerFunction} from 'react-router-dom';
+import {createBrowserRouter,RouterProvider,useBlocker,useBeforeUnload,useLocation,useNavigate,Navigate,useRouteError,type BlockerFunction} from 'react-router-dom';
 import {appRouteAccess,appRoutePath,parseAppRoute,type AppModule,type AppRoute} from '../../../lib/appRoutes';
 export type NavigationGuard={check:(next:AppRoute,proceed:()=>void,cancel:()=>void)=>void;beforeUnload:()=>boolean};
 type Navigation={route:AppRoute;pathname:string;go:(module:AppModule,recordId?:string|null,options?:{replace?:boolean})=>void;registerGuard:(key:string,guard:NavigationGuard)=>()=>void};
 const Context=createContext<Navigation|null>(null);
-const titles:Record<string,string>={dashboard:'Dashboard',products:'Product Management',stock:'Stock Management',warehouse:'Warehouse Operations',procurement:'Replenishment & Procurement',shipments:'Order & Dispatch',fleet:'Fleet Management',transport:'Transport Management',delivery:'Delivery Monitoring',reports:'Reports & Statistics',team:'User Management',customer:'Delivery monitor',customerOrders:'Your orders'};
+const titles:Record<string,string>={dashboard:'Dashboard',products:'Product Management',stock:'Stock Management',warehouse:'Warehouse Operations',procurement:'Replenishment & Procurement',shipments:'Order & Dispatch',fleet:'Fleet Management',transport:'Transport Management',delivery:'Delivery Monitoring',reports:'Reports & Statistics',team:'User Management',customer:'Your shipments',customerOrders:'Your orders'};
+function AppRouteError(){
+ const error=useRouteError();
+ const message=error instanceof Error?error.message:'';
+ const failedToLoad=/failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module|unable to preload css/i.test(message);
+ return <main className="setup-notice" role="alert">
+  <div>
+   <h1>{failedToLoad?'This page could not load':'Something went wrong'}</h1>
+   <p>{failedToLoad?'The app may have been updated. Reload to get the current version.':'Reload the app and try again.'}</p>
+   <button type="button" className="primary navy" onClick={()=>window.location.reload()}>Reload IILAS</button>
+  </div>
+ </main>;
+}
 const routers=new WeakMap<Document,ReturnType<typeof createBrowserRouter>>();
-function routerForDocument(children:ReactNode){let router=routers.get(document);if(!router){router=createBrowserRouter([{path:'*',element:<NavigationProvider>{children}</NavigationProvider>}]);routers.set(document,router);}return router;}
+function routerForDocument(children:ReactNode){let router=routers.get(document);if(!router){router=createBrowserRouter([{path:'*',errorElement:<AppRouteError/>,element:<NavigationProvider>{children}</NavigationProvider>}]);routers.set(document,router);}return router;}
 // One router per browser document; StrictMode must not create duplicate history listeners.
 export function AppRouter({children}:{children:ReactNode}){return <RouterProvider router={routerForDocument(children)}/>;}
 function NavigationProvider({children}:{children:ReactNode}){
@@ -25,7 +37,7 @@ function NavigationProvider({children}:{children:ReactNode}){
  },[blocker]);
  useBeforeUnload(useCallback(event=>{if([...guards.current.values()].some(({guard})=>guard.beforeUnload())){event.preventDefault();event.returnValue='';}},[]));
  const go=useCallback<Navigation['go']>((module,id,options)=>{const path=appRoutePath(module,id);if(path===location.pathname&&!location.search&&!location.hash)return;void navigate(path,{replace:options?.replace===true});},[navigate,location.pathname,location.search,location.hash]);
- useEffect(()=>{document.title=`${titles[route.module]??'Page unavailable'} | IILAS`;},[route.module]);
+ useEffect(()=>{if(route.module==='customer'||route.module==='customerOrders')document.title=titles[route.module]+' | IILAS';},[route.module]);
  const value=useMemo(()=>({route,pathname:location.pathname,go,registerGuard}),[route,location.pathname,go,registerGuard]);
  return <Context.Provider value={value}>{children}</Context.Provider>;
 }

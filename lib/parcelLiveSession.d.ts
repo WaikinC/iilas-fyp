@@ -28,12 +28,14 @@ export type ParcelLiveEvent =
   {readonly type:'result';readonly result:Readonly<ParcelLiveResult>;readonly current:boolean;readonly resultAgeMs:number}|
   {readonly type:'closed';readonly sessionId:string;readonly reason:ParcelLiveReason;readonly acknowledged:boolean};
 export interface ParcelLiveFrameIdentity {sessionId:string;frameId:string;sequence:number;signal:AbortSignal;}
-export interface ParcelLiveCapture {payload:unknown;bytes:number;capturedAtClient:string;}
+export interface ParcelLiveCapture {payload:unknown;bytes:number;capturedAtClient:string;capturedAtMonotonic?:number;}
 export interface ParcelLiveOptions {
   /** Resolve ambiguous first responses with this SAME operationId; never replace it automatically. */
   open(input:{operationId:string;signal:AbortSignal}):Promise<{sessionId:string;state:'Open'|'Unavailable'}>;
   /** Enforce JPEG and maximum 960px long edge; controller validates bytes/timestamp. No payload is retained in snapshots/events. */
   capture(input:ParcelLiveFrameIdentity):Promise<ParcelLiveCapture>;
+  /** A false result leaves the slot empty without allocating a frame or attempt. */
+  canCapture?():boolean;
   submit(input:ParcelLiveFrameIdentity&ParcelLiveCapture):Promise<ParcelLiveResult>;
   /** Resolve void only after durable acknowledgement/reconciliation. Rejection or a non-void result permanently blocks this controller. */
   close(input:{sessionId:string;reason:ParcelLiveReason}):Promise<void>;
@@ -50,5 +52,7 @@ export interface ParcelLiveSession {
   stop(reason?:ParcelLiveReason):void;
   snapshot():ParcelLiveSnapshot;
   dispose():void;
+  /** In gated mode, try a newly available capture without bypassing cadence. */
+  requestCapture():void;
 }
 export function createParcelLiveSession(options:ParcelLiveOptions):ParcelLiveSession;

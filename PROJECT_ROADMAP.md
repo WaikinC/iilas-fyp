@@ -1,14 +1,32 @@
-## Operational gap follow-up — 5 November 2026
+## Customer orders in the MSI local demo — 10 November 2026
 
-Local work addresses manual movement references, ordinary purchase expected incoming, and the recorded date checks for fleet eligibility. The updated [FYP functional requirements audit](docs/FYP_FUNCTIONAL_REQUIREMENTS_AUDIT_2026-11-05.md) records the exact scope, legacy compatibility and remaining evidence. Firebase publication, parcel and physical phone trials are deferred.
+The local Customer portal now provides My orders, an active inventory picker and a private default shipping address. Approved staff can review the selected product and accept a request into one linked Draft in Order & Dispatch. Shipment tracking and proof display use the existing grant.
 
-## Customer order extension — local verification, 4 November 2026
+The Functions emulator uses a sealed local entry point with the same callable endpoint. It delegates unrelated commands to the original service. Linked draft edits retain order identity and deletion cancels the linked order. The launcher verified all eight services and the 82 evaluation-pinned Parcel AI files were preserved.
 
-Orders/Shipments Customer navigation, recoverable requests, separate staff review/mapping and atomic generated-SHP linkage are implemented in the isolated development checkout. Private tracking starts with location sharing off. Normal warehouse/transport/dispatch remains authoritative; eligible linked Draft deletion cancels the order without resurrection. Read-only current-proof integrity checking projects safe outcomes only. Actual emulator request/recovery/boundary, grouped browser and full warehouse/transport/dispatch/proof checks pass; final receipts are recorded in the verification note. Firebase publication, parcel/camera and physical phone testing remain held. See the [local guide](docs/CUSTOMER_ORDERS_LOCAL_GUIDE_2026-11-04.md).
+Chrome on loopback verified the catalogue, default-address prefill and a separate per-order address, staff acceptance, linked Draft navigation, and unchanged stock. The fictional test product was archived and the original default restored. The customer proof photo for SHP-000012 still opens.
 
-## Module URLs verified locally; publication held — 3 November 2026
+## Parcel photo analysis live — 10 November 2026
 
-Separate module and shipment/purchase/Customer detail URLs are implemented in the isolated checkout with login/role isolation, browser history and unsaved-work protection. Local build/lint, route and actual browser checks pass; see docs/MODULE_URL_NAVIGATION_LOCAL_2026-11-03.md. The user explicitly requested no Firebase release until after the supervisor session and separately authorized saving the code to the private GitHub repository. Current hosted app/MSI services are unchanged; parcel and phone testing remain deferred.
+Hosting version 66c98883fc7f67c0 enables experimental single-photo analysis in Delivery Monitoring. Staff can request analysis beside a saved Parcel Image. MSI reads the original protected bytes and binds the result to the exact evidence digest and generation. Warehouse Operations retains pre-dispatch uploads. Firestore rules, indexes and billing were already compatible.
+
+The staged Chrome workflow returned Normal for an intact public parcel photo and Damaged for a torn parcel photo. Both results reopened in the published app after reload. The release checks also verified evidence access denial to anonymous users and Customers, report drill-down and CSV export, and opening a saved blockchain observation. The normal launcher passed all eight checks with its preserved model, chain and proof bindings.
+
+Real-time camera analysis remains local. The current cardboard-box detector has no stated weight licence in the publisher's model card. Photo results retain the experimental status and human review requirement.
+
+## Customer orders and delivery tracking live — 10 November 2026
+
+Firebase Hosting version cf1e28aaa76f0f88 includes customer order requests and staff review, shipment tracking with opt-in driver location and inline proof, automatic product barcodes, and report links that focus the source records. The MSI launcher passed all eight checks with the updated backend. The Firestore release added four order query indexes and retained the previous 107 indexes.
+
+Live Chrome submitted a fictional order. Staff acceptance created one linked draft without changing stock. The test progressed through warehouse handover and dispatch, then confirmed the customer map used the shared driver position. The inventory report opened and focused its source records and exported CSV. Expected incoming stock still showed the three received records, and the test product received a unique 13-digit barcode.
+
+Chrome displayed the recorded delivery proof in the customer portal and downloaded the exact original image. The test product was archived after delivery, the test vehicle was made unavailable, and the temporary shipment grant was revoked. The fictional order and delivery remain in the audit history. All 38 original product records and barcodes were preserved.
+
+## Automatic product barcodes on MSI — 9 November 2026
+
+In the local app, the product creation transaction assigns a unique 13-digit internal barcode when the new product is saved. Existing products retain their barcodes. The transaction accepts older creation requests with explicit barcodes so saved requests can still be recovered.
+
+Chrome created two products, found a product by its barcode, and verified that an existing barcode was preserved. Firestore confirmed all three values. The local launcher passed all eight checks. The hosted app was outside this rollout.
 
 ## Computer-use AI and location walkthrough — 3 November 2026
 
