@@ -1,0 +1,131 @@
+.delivery-workspace{--delivery-navy:#172d55;--delivery-purple:#6643b5;--delivery-line:#d7dce6;min-width:0}.delivery-workspace [hidden]{display:none!important}.delivery-workspace :is(button,input,select,summary){min-height:48px;min-width:48px}.delivery-workspace :is(button,input,select,summary,[tabindex]):focus-visible{outline:3px solid #6643b5;outline-offset:3px}.delivery-workspace button{white-space:normal}
+.delivery-tabs {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px;
+  margin: 4px 0 16px;
+}
+.delivery-page.delivery-workspace .delivery-tabs button {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #77869e;
+  border-radius: 8px;
+  background: #fff;
+  color: #172d55;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.delivery-page.delivery-workspace .delivery-tabs button[aria-selected=false]:hover {
+  background: #edf2fa;
+  border-color: #172d55;
+}
+.delivery-page.delivery-workspace .delivery-tabs button[aria-selected=true] {
+  border-color: #553492;
+  background: #553492;
+  color: #fff;
+  font-weight: 700;
+}
+@media(max-width:900px) {
+  .delivery-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}.delivery-queue-row{display:grid;grid-template-columns:minmax(180px,2fr) minmax(120px,1fr) minmax(125px,1fr) auto;gap:18px;align-items:center;border-bottom:1px solid var(--delivery-line);padding:20px 0}.delivery-queue-row h3{margin:0;font-size:1rem}.delivery-queue-row p{margin:4px 0;color:#48556d;font-size:.875rem}.delivery-queue-row>div{min-width:0;overflow-wrap:anywhere}.delivery-expected{display:grid;gap:4px}.delivery-expected small{color:#48556d}.delivery-tag{display:inline-flex;align-items:center;justify-self:start;gap:7px;padding:6px 10px;font-size:.85rem;font-weight:700;border-radius:6px;overflow-wrap:anywhere}.delivery-tag:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}.delivery-workspace .tone-blue{background:#e7efff;color:#1c4e98}.delivery-workspace .tone-amber{background:#fff1d4;color:#805000}.delivery-workspace .tone-green{background:#e3f4ea;color:#17603b}.delivery-workspace .tone-red{background:#fde8e9;color:#9b2635}.delivery-workspace .tone-grey{background:#edf0f4;color:#48546a}.delivery-page.delivery-workspace button.primary{background:#172d55;border-color:#172d55;color:white}.delivery-page.delivery-workspace button.delivery-positive{background:#17603b;border-color:#17603b;color:white}.delivery-page.delivery-workspace button.delivery-danger{background:#a3293b;border-color:#a3293b;color:white}.delivery-workspace .delivery-filters{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:20px 0}.delivery-filters>label{display:grid;gap:6px;flex:1 1 180px;min-width:0}.delivery-workspace .delivery-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}.delivery-detail-heading{display:flex;justify-content:space-between;align-items:start;gap:16px}.delivery-context{margin-top:16px;padding:22px}.delivery-context h2{margin:0;font-size:1.25rem}.delivery-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}.delivery-facts dt{font-size:.85rem;color:#48556d}.delivery-facts dd{margin:5px 0;font-weight:600;overflow-wrap:anywhere}.delivery-task{border:1px solid var(--delivery-line);border-radius:8px;background:white;margin:14px 0;min-width:0}.delivery-task>summary{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;font-weight:700;cursor:pointer}.delivery-task>summary:after{content:'+';font-size:22px;font-weight:400}.delivery-task[open]>summary:after{content:'−'}.delivery-task-content{padding:0 20px 22px;min-width:0;overflow-wrap:anywhere}.delivery-attention{padding:12px;background:#fff1d4;color:#805000;border-left:3px solid #805000}.delivery-workspace .operations-form{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.delivery-workspace :is(input,select,textarea){max-width:100%;min-width:0}.delivery-workspace input[type=checkbox]{min-width:48px;min-height:48px}.delivery-workspace code{overflow-wrap:anywhere}.delivery-workspace .table-wrap{max-width:100%;overflow:auto}.delivery-workspace .module-card{min-width:0}.delivery-workspace .delivery-map{max-width:100%;height:300px}.delivery-workspace .parcel-photo-review img{max-width:100%}
+@media(max-width:760px){.delivery-queue-row{grid-template-columns:1fr auto;gap:12px}.delivery-queue-row>div:first-child{grid-column:1/-1}.delivery-queue-row>button{grid-column:2;grid-row:2/4}.delivery-page.delivery-workspace .delivery-tabs button{padding:10px 8px}.delivery-facts{grid-template-columns:1fr;gap:12px}.delivery-detail-heading{flex-wrap:wrap}.delivery-context{padding:16px}.delivery-task>summary{padding:12px 16px}.delivery-task-content{padding:0 16px 18px}.delivery-workspace .operations-form{grid-template-columns:minmax(0,1fr)}}
+
+.delivery-workspace .delivery-risk-result h4{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.delivery-workspace .delivery-risk-actions{display:flex;flex-wrap:wrap;gap:10px}.delivery-workspace .delivery-risk-actions button:first-child{background:#6643b5;color:#fff}.delivery-workspace .delivery-risk-actions button:nth-child(2){background:#172d55;color:#fff}.delivery-workspace .customer-grant-context .integrity-actions button:last-child{border-color:#9b2635;color:#9b2635;background:#fff}.delivery-workspace :is(button,input,select):disabled{opacity:.55;cursor:not-allowed}
+
+/* Make shipment work and supporting records distinct while keeping the same controls. */
+.delivery-workspace .delivery-back,.delivery-workspace .delivery-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650}
+.delivery-workspace .delivery-context{border-top:4px solid var(--delivery-navy);padding:clamp(16px,3vw,26px)}
+.delivery-workspace .delivery-context h2{font-size:clamp(1.3rem,2.5vw,1.8rem);line-height:1.15;overflow-wrap:anywhere}
+.delivery-detail-heading>div{min-width:0}
+.delivery-detail-heading p{margin:6px 0 0;color:#48556d;overflow-wrap:anywhere}
+.delivery-current-state{display:grid;gap:5px;justify-items:start;flex:none}
+.delivery-status-label{font-size:.8rem;color:#48556d}
+.delivery-context .delivery-facts{border-top:1px solid var(--delivery-line);padding-top:16px;margin:18px 0 0;grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr))}
+.delivery-context .delivery-facts dd{margin:5px 0 0}
+.delivery-task-group{display:grid;gap:10px;margin:18px 0 0}
+.delivery-task-group .delivery-task{margin:0}
+.delivery-task-group .delivery-task>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;text-align:left;list-style:none}
+.delivery-task-group .delivery-task>summary::-webkit-details-marker{display:none}
+.delivery-task-group .delivery-task>summary::after{content:none}
+.delivery-task-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;color:var(--delivery-navy);background:#eaf0fa}
+.delivery-task-evidence .delivery-task-icon{color:#5733a0;background:#f0eafa}
+.delivery-task-copy{display:grid;gap:4px;line-height:1.3}
+.delivery-task-description{font-size:.85rem;color:#48556d;font-weight:400}
+.delivery-task-chevron{color:#48556d}
+.delivery-task[open]>summary .delivery-task-chevron{transform:rotate(180deg)}
+.delivery-task[open]>summary{background:#f6f8fc;border-radius:7px 7px 0 0}
+.delivery-task-evidence[open]>summary{background:#f5f1fc}
+.delivery-task[open]>.delivery-task-content{padding-top:16px;border-top:1px solid var(--delivery-line)}
+.delivery-support{margin-top:24px}
+.delivery-support h3{margin:0 0 2px;font-size:.95rem;color:var(--delivery-navy)}
+.delivery-support .delivery-task-icon{background:#edf0f4;color:#48556d}
+.delivery-workspace .delivery-queue-row{grid-template-columns:minmax(9rem,1.15fr) minmax(7rem,.8fr) minmax(9rem,1.4fr) minmax(8rem,.9fr) auto;gap:14px;padding:16px 0}
+.delivery-queue-row .delivery-queue-identity p,.delivery-queue-row .delivery-queue-destination{margin:4px 0 0}
+.delivery-queue-row .delivery-queue-destination{overflow-wrap:anywhere}
+.delivery-queue-row .delivery-expected{display:flex;align-items:flex-start;gap:8px;color:#48556d}
+.delivery-queue-row .delivery-expected svg{flex:none;margin-top:2px}
+.delivery-expected>div{display:grid;gap:3px;overflow-wrap:anywhere}
+.delivery-expected>div>span{color:var(--delivery-navy)}
+.delivery-queue-row .delivery-open{color:var(--delivery-navy);border-color:#b8c5dc;background:#fff}
+.delivery-queue-row .delivery-open:hover{background:#eaf0fa}
+.delivery-queue-message{padding:22px 16px;background:#f6f8fc;border:1px dashed var(--delivery-line);border-radius:8px;color:var(--delivery-navy)}
+.delivery-queue-message p{margin:5px 0 0;color:#48556d}
+@media(max-width:1060px){
+  .delivery-workspace .delivery-queue-row{grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:10px 14px}
+  .delivery-queue-row>div.delivery-queue-identity{grid-column:1}
+  .delivery-queue-row>.delivery-tag{grid-column:2;grid-row:1;justify-self:end}
+  .delivery-queue-row>.delivery-queue-destination{grid-column:1/-1;grid-row:2}
+  .delivery-queue-row>.delivery-expected{grid-column:1;grid-row:3}
+  .delivery-queue-row>.delivery-open{grid-column:2;grid-row:3}
+}
+@media(max-width:600px){
+  .delivery-context .delivery-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .delivery-context .delivery-facts>div:first-child{grid-column:1/-1}
+  .delivery-task-group .delivery-task>summary{gap:10px;padding:12px}
+  .delivery-queue-row>.delivery-open{padding-inline:10px}
+}
+
+/* Delivery filters and queue actions need a visible edge against the white card. */
+.delivery-workspace .delivery-filters {
+  padding: 14px;
+  border-radius: 10px;
+  background: #f3f6fb;
+}
+.delivery-workspace .delivery-filters > label {
+  font-weight: 600;
+  color: #172d55;
+}
+.delivery-workspace .delivery-filters :is(input,select) {
+  width: 100%;
+  border: 1px solid #77869e;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: #fff;
+  color: #0f1828;
+}
+.delivery-workspace .delivery-filters input::placeholder {
+  color: #53627b;
+  opacity: 1;
+}
+.delivery-page.delivery-workspace .delivery-queue-row .delivery-open {
+  padding: 9px 14px;
+  border: 1px solid #172d55;
+  border-radius: 8px;
+  background: #172d55;
+  color: #fff;
+}
+.delivery-page.delivery-workspace .delivery-queue-row .delivery-open:hover {
+  background: #254575;
+}
+.delivery-page.delivery-workspace .delivery-back {
+  padding: 9px 14px;
+  border: 1px solid #77869e;
+  border-radius: 8px;
+  background: #fff;
+  color: #172d55;
+}
+.delivery-page.delivery-workspace .delivery-back:hover:not(:disabled) {
+  background: #edf2fa;
+}
+

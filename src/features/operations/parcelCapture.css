@@ -1,0 +1,227 @@
+.parcel-evidence { min-width: 0; }
+.parcel-analysis-notice { border-left: 3px solid #6d28d9; padding: 10px 14px; color: #0f2348; background: #f5f2fb; line-height: 1.5; }
+.evidence-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.evidence-actions button { min-height: 42px; }
+.parcel-camera, .parcel-photo-review { padding: 14px; margin-top: 12px; border: 1px solid #d4d9e2; border-radius: 8px; background: #fff; }
+.parcel-camera video { display: block; width: 100%; max-width: 720px; max-height: 54vh; aspect-ratio: 16 / 9; object-fit: contain; background: #0f2348; border-radius: 4px; }
+.parcel-photo-review img { display: block; max-width: 100%; max-height: 54vh; object-fit: contain; }
+.parcel-photo-review p { overflow-wrap: anywhere; line-height: 1.5; }
+.parcel-evidence input[type=file] { max-width: 100%; min-width: 0; }
+.parcel-stage-label { color: #0f2348; line-height: 1.5; }
+.parcel-evidence-details { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 12px 0; font-size: 13px; }
+.parcel-evidence-details dt { color: #626b7c; }
+.parcel-evidence-details dd { margin: 3px 0 0; overflow-wrap: anywhere; }
+.parcel-evidence-file { max-width: 100%; text-align: left; overflow-wrap: anywhere; }
+.parcel-evidence-metadata { margin: 8px 0; color: #626b7c; font-size: 13px; }
+.parcel-evidence-metadata summary, .parcel-analysis-history summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.parcel-evidence-metadata code { display: block; overflow-wrap: anywhere; }
+.parcel-analysis-history { margin-top: 12px; color: #37456b; }
+.delivery-return-guidance { grid-column: 1 / -1; border-left: 3px solid #6d28d9; padding: 10px 12px; background: #f5f2fb; }
+.delivery-return-guidance p { margin: 4px 0 0; }
+.evidence-list > article > code, .evidence-list > article > small { display: block; margin-top: 4px; overflow-wrap: anywhere; }
+.pre-dispatch-evidence > p { max-width: 76ch; line-height: 1.5; }
+.pre-dispatch-evidence > .field { max-width: 640px; }
+.pre-dispatch-detail { margin-top: 18px; padding-top: 12px; border-top: 1px solid #d4d9e2; min-width: 0; }
+.parcel-analysis { margin-top: 18px; padding-top: 14px; border-top: 1px solid #d4d9e2; min-width: 0; color: #0f2348; }
+.parcel-analysis h4 { margin: 0 0 8px; font-size: 16px; }
+.parcel-analysis p { max-width: 76ch; line-height: 1.5; overflow-wrap: anywhere; }
+.parcel-analysis-outcome { margin-top: 14px; padding: 12px 14px; border-left: 3px solid #6d28d9; background: #f5f2fb; min-width: 0; }
+.parcel-analysis-outcome h5 { font-size: 15px; margin: 0 0 8px; }
+.parcel-analysis-outcome code, .parcel-analysis-outcome dd { overflow-wrap: anywhere; word-break: break-word; }
+.parcel-analysis-outcome code { display: block; font-size: 12px; }
+.parcel-analysis-outcome summary { cursor: pointer; padding: 10px 0; }
+.parcel-review-required { font-weight: 650; color: #6d28d9; }
+.parcel-analysis-review { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.parcel-analysis-review label { display: grid; gap: 5px; min-width: 0; flex: 1 1 220px; }
+.parcel-analysis-review textarea { min-height: 72px; resize: vertical; width: 100%; box-sizing: border-box; }
+.parcel-analysis button:focus-visible, .parcel-analysis summary:focus-visible { outline: 3px solid #6d28d9; outline-offset: 3px; }
+@media (max-width: 600px) { .parcel-camera, .parcel-photo-review { padding: 10px; } .evidence-actions button { flex: 1 1 auto; } }
+@media (max-width: 400px) { .parcel-analysis-outcome { padding: 10px; } .parcel-analysis-review > button { width: 100%; } }
+.parcel-live { min-width: 0; margin-top: 18px; padding-top: 14px; border-top: 1px solid #d4d9e2; color: #0f2348; }
+.parcel-live h4 { font-size: 16px; margin: 0 0 8px; }
+.parcel-live h5 { font-size: 15px; }
+.parcel-live p { max-width: 76ch; line-height: 1.5; overflow-wrap: anywhere; }
+.parcel-live code, .parcel-live dd { overflow-wrap: anywhere; word-break: break-word; }
+.parcel-live button { min-height: 42px; max-width: 100%; }
+.parcel-live button:focus-visible, .parcel-live summary:focus-visible, .parcel-live select:focus-visible, .parcel-live textarea:focus-visible { outline: 3px solid #6d28d9; outline-offset: 3px; }
+.parcel-live-status, .parcel-live-recovery, .parcel-live-record { min-width: 0; padding: 12px 0; border-bottom: 1px solid #d4d9e2; }
+.parcel-live-recovery { border-left: 3px solid #6d28d9; padding-left: 12px; }
+.parcel-live-freshness { display: inline-block; margin-top: 4px; color: #6d28d9; }
+.parcel-live-image { margin-top: 12px; }
+.parcel-live-image img { display: block; max-width: 100%; max-height: 54vh; object-fit: contain; margin-bottom: 10px; }
+
+/* Keep the camera and most recent result together; leave record details on demand. */
+.parcel-live-intro { margin: 0 0 12px; }
+.parcel-live-capture-note { margin: 12px 0 4px; }
+.parcel-live-status > p { margin: 0 0 4px; }
+.parcel-live-disclosure > summary { cursor: pointer; padding: 8px 0; color: #37456b; }
+.parcel-live-history { margin-top: 12px; border-top: 1px solid #d4d9e2; }
+.parcel-live-history > summary { padding: 12px 0; font-weight: 600; }
+.parcel-live-row, .parcel-live-result-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.parcel-live-row { justify-content: space-between; }
+.parcel-live-row h5, .parcel-live-row p { margin: 0; }
+.parcel-live-frame .parcel-live-freshness { margin: 0; padding: 2px 8px; border-radius: 12px; background: #e9e0f7; font-size: 12px; }
+.parcel-live-frame > .parcel-review-required { margin: 6px 0; }
+.parcel-live-results:focus-visible { outline: 3px solid #6d28d9; outline-offset: 3px; }
+
+
+/* Camera controls need a visible edge even inside the white evidence panel. */
+.parcel-live .evidence-actions > button, .parcel-camera .evidence-actions > button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #64749a;
+  border-radius: 8px;
+  background: #f2eef9;
+  color: #172b50;
+  font-weight: 600;
+}
+.parcel-live .evidence-actions > button.primary, .parcel-camera .evidence-actions > button.primary {
+  border-color: #193566;
+  background: #193566;
+  color: #fff;
+}
+.parcel-live .evidence-actions > button:not(:disabled):hover, .parcel-camera .evidence-actions > button:not(:disabled):hover {
+  border-color: #523396;
+  background: #e8e0f4;
+  color: #172b50;
+}
+.parcel-live .evidence-actions > button.primary:not(:disabled):hover, .parcel-camera .evidence-actions > button.primary:not(:disabled):hover {
+  border-color: #10264c;
+  background: #10264c;
+  color: #fff;
+}
+.parcel-live .evidence-actions > button:disabled, .parcel-camera .evidence-actions > button:disabled {
+  border-color: #a6afbf;
+  background: #e9edf4;
+  color: #4b5870;
+  opacity: 1;
+}
+
+
+.parcel-stream-view { position: relative; width: 100%; max-width: 720px; }
+.parcel-stream-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.parcel-stream-overlay rect { fill: none; }
+.parcel-stream-box-outline { stroke: #0d1f39; stroke-width: 6; }
+.parcel-stream-box { stroke: #54efbe; stroke-width: 3; }
+.parcel-stream-box-damaged { stroke: #ffc35b; }
+.parcel-camera .parcel-stream-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: auto;
+  max-width: calc(100% - 16px);
+  margin: 0;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #102345;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 650;
+  pointer-events: none;
+}
+
+/* Keep still-photo review controls visible against the evidence card. */
+.parcel-analysis button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #64749a;
+  border-radius: 8px;
+  background: #f2eef9;
+  color: #172b50;
+  font-weight: 600;
+}
+.parcel-analysis button.primary { border-color: #193566; background: #193566; color: #fff; }
+.parcel-analysis button:not(:disabled):hover { border-color: #523396; background: #e8e0f4; }
+.parcel-analysis button.primary:not(:disabled):hover { border-color: #10264c; background: #10264c; }
+.parcel-analysis button:disabled { border-color: #a6afbf; background: #e9edf4; color: #4b5870; opacity: 1; }
+.parcel-analysis .parcel-analysis-review {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(9rem, 1fr);
+  align-items: start;
+}
+.parcel-analysis .parcel-analysis-review label { font-weight: 600; }
+.parcel-analysis .parcel-analysis-review textarea,
+.parcel-analysis .parcel-analysis-review select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #64749a;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+  color: #172b50;
+  font: inherit;
+  font-weight: 400;
+  color-scheme: light;
+}
+.parcel-analysis .parcel-analysis-review select { min-height: 44px; appearance: auto; }
+.parcel-analysis .parcel-analysis-review > button { grid-column: 1 / -1; justify-self: start; }
+.parcel-analysis .parcel-analysis-review :is(select, textarea):focus-visible {
+  outline: 3px solid #6d28d9;
+  outline-offset: 3px;
+}
+.parcel-analysis .parcel-analysis-outcome > p { margin: 6px 0; }
+.parcel-analysis .parcel-analysis-outcome > details { margin-top: 6px; }
+.parcel-analysis .parcel-analysis-outcome summary { color: #37456b; font-weight: 600; }
+@media (max-width: 600px) {
+  .parcel-analysis .parcel-analysis-review { grid-template-columns: minmax(0, 1fr); }
+  .parcel-analysis .parcel-analysis-review > button { width: 100%; }
+}
+
+
+
+/* Make the expanded parcel details readable without exposing machine references. */
+.parcel-detail-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 6px 0; }
+.parcel-detail-group { min-width: 0; padding: 12px; border: 1px solid #ded7eb; border-radius: 8px; background: #fff; color: #0f2348; }
+.parcel-detail-group h6 { margin: 0 0 10px; font-size: .875rem; font-weight: 650; }
+.parcel-detail-group dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 10px 14px; margin: 0; }
+.parcel-detail-group dt { color: #4d5871; font-size: .8125rem; }
+.parcel-detail-group dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.parcel-detail-group p { margin: 8px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .parcel-detail-groups { grid-template-columns: minmax(0, 1fr); } }
+
+.parcel-live-review > summary { font-weight: 650; }
+.parcel-live-review > form {
+  padding: 16px;
+  border: 1px solid #ded7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+.parcel-live-review form > p { margin: 0 0 14px; color: #37456b; }
+.parcel-live-review-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 12px 16px;
+}
+.parcel-live-review-fields > :only-child { grid-column: 1 / -1; }
+.parcel-live-review-fields > label, .parcel-live-review-notes { display: grid; min-width: 0; gap: 6px; }
+.parcel-live-review label { font-weight: 600; }
+.parcel-live-review :is(select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #64749a;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+  color: #172b50;
+  font: inherit;
+  font-weight: 400;
+  color-scheme: light;
+}
+.parcel-live-review select { min-height: 44px; appearance: auto; }
+.parcel-live-review textarea { resize: vertical; }
+.parcel-live-review textarea::placeholder { color: #596682; }
+.parcel-live-review small { color: #4d5871; }
+.parcel-live-review :is(summary, select, textarea, button):focus-visible {
+  outline: 3px solid #6d28d9;
+  outline-offset: 3px;
+}
+.parcel-live-review .evidence-actions { margin-top: 14px; }
+@media (max-width: 600px) {
+  .parcel-live-review > form { padding: 12px; }
+  .parcel-live-review-fields { grid-template-columns: minmax(0, 1fr); }
+  .parcel-live-review .evidence-actions > button { width: 100%; }
+}
+

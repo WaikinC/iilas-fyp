@@ -1,0 +1,132 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+/.playwright-cli/
+
+# next.js
+/.next/
+/.vinext/
+/out/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!**/.env.example
+/firebase-config.json
+/demo-environment.json
+/demo-allowlist.json
+/backend/functions/hybrid-runtime.json
+/backend/functions/demoEnvironment.js
+/backend/functions/hybridGateway.js
+/tools/msi-gateway/private*.json
+/android/app/src/local/assets/
+/android/app/src/cloudDemo/assets/
+
+# vercel
+.vercel
+
+# typescript
+next-env.d.ts
+/dist/
+/.wrangler/
+# Checkout-local execution profile and tool state; never publish them.
+/.sites-runtime/
+/.openai/
+/.agents/
+/.codex/
+/outputs/
+/output/
+/work/
+/.firebase-cli-config/
+/.firebase/
+/*-debug.log
+/backend/functions/node_modules/
+/backend/functions/validation.js
+/backend/functions/procurementValidation.js
+/backend/functions/locationStock.js
+/backend/functions/integrity.js
+/backend/functions/parcelEvidence.js
+/backend/functions/parcelAnalysis.js
+/backend/functions/parcelLive.js
+/backend/functions/inventoryRisk.js
+/backend/functions/deliveryRiskDemo.js
+/backend/functions/inventoryAI.js
+/backend/functions/inventoryContextAI.js
+/research/__pycache__/
+/research/.venv/
+/research/models/
+/blockchain/node_modules/
+/blockchain/artifacts/
+/blockchain/cache/
+
+# Disposable emulator export folders may contain test authentication data.
+/firebase-export-*/
+
+# Private credentials, local Python environments and research artefacts.
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*firebase-adminsdk*.json
+*credentials*.json
+*.joblib
+*.pkl
+*.keras
+*.h5
+/research/datasets/
+/datasets/
+/research/data/*
+!/research/data/inventory-template.csv
+!/research/data/delivery-template.csv
+/backend/functions/inventoryDemoReorder.js
+/backend/functions/inventoryDemoProcurement.js
+backend/functions/completionWorkflow.js
+backend/functions/integrityWorkflow.js
+backend/functions/transportPlanning.js
+backend/functions/accountRoles.js
+backend/functions/reporting.js
+# Local Android runtime/build artefacts; native source remains reviewable.
+backend/functions/mobileDelivery.js
+android/.gradle/
+android/**/build/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor*.json
+android/app/src/main/assets/mobile-local.json
+android/app/src/debug/res/values/mobile-local.xml
+dist/mobile/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.db
+*.db-shm
+*.db-wal
+
+android/.kotlin/
+android/**/.kotlin/
